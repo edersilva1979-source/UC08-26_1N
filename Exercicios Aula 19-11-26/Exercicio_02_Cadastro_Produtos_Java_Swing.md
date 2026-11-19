@@ -212,9 +212,9 @@ Insira três componentes `JButton` na parte inferior do formulário. Defina os t
 
 | Botão | Variable Name | Texto | Cor de fundo sugerida | Cor do texto |
 | :--- | :--- | :--- | :--- | :--- |
-| Cadastrar | `btnCadastrar` | `CADASTRAR` | Verde `#2E7D32` | Branco |
-| Excluir | `btnExcluir` | `EXCLUIR` | Vermelho `#C62828` | Branco |
-| Sair | `btnSair` | `SAIR` | Azul `#1565C0` | Branco |
+| Cadastrar | `btnCadastrar` | `CADASTRAR` | Verde  | Branco |
+| Excluir | `btnExcluir` | `EXCLUIR` | Vermelho  | Branco |
+| Sair | `btnSair` | `SAIR` | Azul  | Branco |
 
 ### Configuração pelo editor visual
 
@@ -330,20 +330,7 @@ Sem modificar o comportamento dos botões, personalize sua interface:
 4. Acrescente um `JLabel` no rodapé com seu nome e a identificação da turma.
 5. Ajuste a navegação pelo teclado, se o NetBeans permitir, verificando a ordem de foco dos campos.
 
-## 15. Critérios de avaliação
-
-| Critério | Pontuação |
-| :--- | ---: |
-| Interface organizada, título e identificação dos campos | 1,5 |
-| Descrição, estoque e valores de compra e venda | 2,0 |
-| Opções de perecibilidade agrupadas corretamente | 1,0 |
-| Data de validade com máscara | 1,0 |
-| ComboBox com exatamente cinco fornecedores definidos pelo editor | 1,0 |
-| Três botões coloridos e bem apresentados | 1,0 |
-| Eventos com `JOptionPane`, incluindo confirmação para Excluir | 2,0 |
-| **Total** | **10,0** |
-
-## 16. Perguntas para fixação
+## 15. Perguntas para fixação
 
 1. Qual é a função de um `JTextField`?
 2. Por que utilizamos um `JSpinner` no campo estoque?
@@ -356,10 +343,10 @@ Sem modificar o comportamento dos botões, personalize sua interface:
 
 ---
 
-## 17. Entrega da atividade
+## 16. Entrega da atividade
 
 Entregue o projeto `Exercicio02_CadastroProdutos` conforme as orientações do professor. Antes de entregar, confirme que o formulário abre, que os componentes funcionam e que os três botões mostram as mensagens previstas.
 
-**Próximo passo de aprendizagem:** Em uma atividade futura, poderemos validar os dados preenchidos, calcular margem de lucro, limpar campos e salvar os produtos em um banco de dados PostgreSQL.
+**Próximo passo de aprendizagem:** Em uma atividade futura, poderemos validar os dados preenchidos, calcular margem de lucro, limpar campos.
 
 **Bom trabalho e bons estudos!** 🚀
