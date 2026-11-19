@@ -270,18 +270,18 @@ Queremos que o usuário escolha **apenas uma** forma preferencial de contato.
 
 Arraste três componentes **Button** para a parte inferior da janela e renomeie:
 
-| Variável | Texto | Cor sugerida | RGB |
+| Variável | Texto | Cor sugerida | 
 | --- | --- | --- | --- |
-| `btnCadastrar` | `CADASTRAR` | Verde | `46, 125, 50` |
-| `btnExcluir` | `EXCLUIR` | Vermelho | `198, 40, 40` |
-| `btnSair` | `SAIR` | Azul | `21, 101, 192` |
+| `btnCadastrar` | `CADASTRAR` | Verde |
+| `btnExcluir` | `EXCLUIR` | Vermelho | 
+| `btnSair` | `SAIR` | Azul | 
 
 ### Como alterar as cores
 
 1. Clique no botão no editor visual.
 2. Abra **Properties**.
 3. Localize `background` e configure a cor desejada.
-4. Configure `foreground` como **branco** (`255, 255, 255`).
+4. Configure `foreground` como **branco** .
 5. Ajuste a fonte para **negrito**.
 6. Repita para os outros dois botões.
 
@@ -417,19 +417,6 @@ Execute a classe `TelaCadastroUsuarios` e confira os comportamentos a seguir.
 5. Explique, com suas palavras, a diferença entre `JCheckBox` e `JRadioButton` com `ButtonGroup`.
 
 ---
-
-## 17. Critérios de avaliação
-
-| Critério | Pontuação |
-| --- | ---: |
-| Uso de todos os componentes solicitados | 3,0 |
-| Organização visual, títulos e alinhamento | 1,5 |
-| Máscaras de telefone e nascimento | 1,0 |
-| Spinner com mínimo 18 e máximo 120 | 1,0 |
-| Radio buttons vinculados ao ButtonGroup | 1,0 |
-| Botões coloridos | 0,5 |
-| Mensagens corretas nos três botões e confirmação do Excluir | 2,0 |
-| **Total** | **10,0** |
 
 ### Entrega
 
