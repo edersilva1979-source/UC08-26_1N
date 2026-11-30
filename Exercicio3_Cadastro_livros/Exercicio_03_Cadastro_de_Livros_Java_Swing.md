@@ -76,12 +76,6 @@ Acrescente os `JLabel` necessários para identificar cada campo. Podemos usar um
 
 Arraste dois campos de texto. Altere os nomes das variáveis para `txtNomeLivro` e `txtAutor`. Deixe o texto inicial vazio.
 
-```java
-String nomeLivro = txtNomeLivro.getText().trim();
-String autor = txtAutor.getText().trim();
-```
-
-O método `getText()` captura o texto e `trim()` remove espaços extras nas extremidades.
 
 ### 5.2 Senha com JPasswordField
 
@@ -102,18 +96,11 @@ Na propriedade `model` do `spnAnoEdicao`, escolha **SpinnerNumberModel** e confi
 | Maximum | 2026 |
 | Step Size | 1 |
 
-Esses limites são didáticos. Se preferirmos um limite superior que acompanhe o ano atual, podemos definir o modelo por código **depois** de `initComponents()` no construtor:
-
-
 
 
 ### 5.4 Valor com JFormattedTextField
 
 Acrescente `ftxtValor`. Como dinheiro pode ter centavos, evite usar uma máscara com quantidade fixa de dígitos. Uma opção didática é aceitar números decimais no padrão brasileiro e configurar um `NumberFormatter`.
-
-No **construtor**, após `initComponents()`, inclua:
-
-
 
 
 Podemos digitar, por exemplo, `59,90`. Em uma aplicação comercial, o ideal é trabalhar com `BigDecimal` para valores monetários. Aqui usamos `double` para facilitar o primeiro contato com o componente.
