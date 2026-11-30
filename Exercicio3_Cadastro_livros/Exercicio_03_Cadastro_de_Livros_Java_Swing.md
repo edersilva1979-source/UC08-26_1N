@@ -76,12 +76,22 @@ Acrescente os `JLabel` necessários para identificar cada campo. Podemos usar um
 
 Arraste dois campos de texto. Altere os nomes das variáveis para `txtNomeLivro` e `txtAutor`. Deixe o texto inicial vazio.
 
+```java
+String nomeLivro = txtNomeLivro.getText().trim();
+String autor = txtAutor.getText().trim();
+```
+
+O método `getText()` captura o texto e `trim()` remove espaços extras nas extremidades.
 
 ### 5.2 Senha com JPasswordField
 
 Insira o campo `pwdLeitura`. O texto digitado aparecerá oculto.
 
-
+```java
+char[] senha = pwdLeitura.getPassword();
+boolean senhaPreenchida = senha.length > 0;
+java.util.Arrays.fill(senha, '\0');
+```
 
 **Atenção:** não vamos mostrar, imprimir ou salvar a senha neste exercício. Em um sistema real, credenciais precisam de proteção adequada e não devem ser armazenadas em texto puro.
 
@@ -96,12 +106,57 @@ Na propriedade `model` do `spnAnoEdicao`, escolha **SpinnerNumberModel** e confi
 | Maximum | 2026 |
 | Step Size | 1 |
 
+Esses limites são didáticos. Se preferirmos um limite superior que acompanhe o ano atual, podemos definir o modelo por código **depois** de `initComponents()` no construtor:
 
+```java
+int anoAtual = java.time.Year.now().getValue();
+spnAnoEdicao.setModel(
+    new javax.swing.SpinnerNumberModel(anoAtual, 1450, anoAtual, 1)
+);
+```
+
+Para recuperar o ano:
+
+```java
+int ano = (Integer) spnAnoEdicao.getValue();
+```
 
 ### 5.4 Valor com JFormattedTextField
 
 Acrescente `ftxtValor`. Como dinheiro pode ter centavos, evite usar uma máscara com quantidade fixa de dígitos. Uma opção didática é aceitar números decimais no padrão brasileiro e configurar um `NumberFormatter`.
 
+No **construtor**, após `initComponents()`, inclua:
+
+```java
+java.text.NumberFormat formato =
+        java.text.NumberFormat.getNumberInstance(new java.util.Locale("pt", "BR"));
+formato.setMinimumFractionDigits(2);
+formato.setMaximumFractionDigits(2);
+formato.setGroupingUsed(false);
+
+javax.swing.text.NumberFormatter formatador =
+        new javax.swing.text.NumberFormatter(formato);
+formatador.setValueClass(Double.class);
+formatador.setAllowsInvalid(true);
+formatador.setCommitsOnValidEdit(true);
+
+ftxtValor.setFormatterFactory(
+        new javax.swing.text.DefaultFormatterFactory(formatador)
+);
+ftxtValor.setValue(0.0);
+```
+
+Para coletar o valor, primeiro confirmaremos a edição usando `commitEdit()` e depois obteremos o número:
+
+```java
+try {
+    ftxtValor.commitEdit();
+    Number numero = (Number) ftxtValor.getValue();
+    double valor = numero.doubleValue();
+} catch (java.text.ParseException ex) {
+    JOptionPane.showMessageDialog(this, "Digite um valor válido.");
+}
+```
 
 Podemos digitar, por exemplo, `59,90`. Em uma aplicação comercial, o ideal é trabalhar com `BigDecimal` para valores monetários. Aqui usamos `double` para facilitar o primeiro contato com o componente.
 
@@ -125,8 +180,11 @@ Editora Globo
 
 São **dez editoras ou grupos editoriais de destaque no Brasil**, sem pretensão de representar uma classificação exata das dez maiores por faturamento. A opção inicial é apenas um convite à seleção.
 
+```java
+String editora = cmbEditora.getSelectedItem().toString();
+```
 
-
+Para validar a escolha, podemos verificar se `cmbEditora.getSelectedIndex() == 0`.
 
 **Referência para o contexto editorial:** [Lista Nielsen PublishNews de livros mais vendidos em 2025](https://www.publishnews.com.br/ranking-nielsen/anual/0/2025/456/0).
 
@@ -134,7 +192,16 @@ São **dez editoras ou grupos editoriais de destaque no Brasil**, sem pretensão
 
 Coloque três `JRadioButton` com os textos **Físico**, **Digital** e **Ambos**. Arraste um `ButtonGroup` da paleta, nomeie como `grupoFormato` e associe os três botões pela propriedade `buttonGroup`. Isso impede duas escolhas simultâneas.
 
-
+```java
+String formato = "";
+if (rdbFisico.isSelected()) {
+    formato = "Físico";
+} else if (rdbDigital.isSelected()) {
+    formato = "Digital";
+} else if (rdbAmbos.isSelected()) {
+    formato = "Ambos";
+}
+```
 
 Deixe `rdbFisico` selecionado inicialmente na propriedade `selected`.
 
@@ -142,7 +209,10 @@ Deixe `rdbFisico` selecionado inicialmente na propriedade `selected`.
 
 Crie duas caixas de seleção com os textos **Disponível para leitura online** e **Livro em promoção**.
 
-
+```java
+boolean leituraOnline = chkLeituraOnline.isSelected();
+boolean promocao = chkPromocao.isSelected();
+```
 
 Ao contrário do `JRadioButton` agrupado, os dois `JCheckBox` podem estar marcados ao mesmo tempo.
 
@@ -162,6 +232,87 @@ Dependendo do tema visual usado pelo NetBeans e do sistema operacional, algumas 
 
 No editor visual, dê **dois cliques** no botão **Cadastrar**. O NetBeans criará o método `btnCadastrarActionPerformed`. **Cole apenas o conteúdo abaixo dentro do método criado**, sem duplicar sua assinatura.
 
+```java
+String nome = txtNomeLivro.getText().trim();
+String autor = txtAutor.getText().trim();
+
+char[] senha = pwdLeitura.getPassword();
+boolean senhaInformada = senha.length > 0;
+java.util.Arrays.fill(senha, '\0');
+
+if (nome.isEmpty() || autor.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Informe o nome do livro e o autor.",
+            "Campos obrigatórios", JOptionPane.WARNING_MESSAGE);
+    return;
+}
+
+if (!senhaInformada) {
+    JOptionPane.showMessageDialog(this,
+            "Informe a senha para leitura online.",
+            "Campo obrigatório", JOptionPane.WARNING_MESSAGE);
+    return;
+}
+
+if (cmbEditora.getSelectedIndex() == 0) {
+    JOptionPane.showMessageDialog(this,
+            "Selecione uma editora.",
+            "Campo obrigatório", JOptionPane.WARNING_MESSAGE);
+    return;
+}
+
+double valor;
+try {
+    ftxtValor.commitEdit();
+    Number numero = (Number) ftxtValor.getValue();
+    if (numero == null) {
+        throw new java.text.ParseException("Valor vazio", 0);
+    }
+    valor = numero.doubleValue();
+} catch (java.text.ParseException ex) {
+    JOptionPane.showMessageDialog(this, "Informe um valor válido.");
+    return;
+}
+
+if (!Double.isFinite(valor) || valor < 0) {
+    JOptionPane.showMessageDialog(this, "O valor não pode ser negativo.");
+    return;
+}
+
+int ano = (Integer) spnAnoEdicao.getValue();
+String editora = cmbEditora.getSelectedItem().toString();
+
+String formato = "";
+if (rdbFisico.isSelected()) {
+    formato = "Físico";
+} else if (rdbDigital.isSelected()) {
+    formato = "Digital";
+} else if (rdbAmbos.isSelected()) {
+    formato = "Ambos";
+}
+
+if (formato.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Selecione o formato do livro.");
+    return;
+}
+
+String leitura = chkLeituraOnline.isSelected() ? "Sim" : "Não";
+String promocao = chkPromocao.isSelected() ? "Sim" : "Não";
+
+String resumo = "LIVRO CADASTRADO (SIMULAÇÃO)\n\n"
+        + "Nome: " + nome + "\n"
+        + "Autor: " + autor + "\n"
+        + "Ano: " + ano + "\n"
+        + "Valor: " + String.format(new java.util.Locale("pt", "BR"), "R$ %.2f", valor) + "\n"
+        + "Editora: " + editora + "\n"
+        + "Formato: " + formato + "\n"
+        + "Leitura online: " + leitura + "\n"
+        + "Promoção: " + promocao + "\n"
+        + "Senha: [não exibida]";
+
+JOptionPane.showMessageDialog(this, resumo,
+        "Resumo do cadastro", JOptionPane.INFORMATION_MESSAGE);
+```
 
 **O que aconteceu?** Capturamos os textos e as seleções, verificamos os campos necessários e mostramos um resumo. A aplicação **não gravou** um livro em nenhum lugar.
 
@@ -173,7 +324,32 @@ Como ainda não temos armazenamento, o botão **Excluir** perguntará se desejam
 
 Dê dois cliques no botão Excluir e coloque este código **dentro do evento**:
 
+```java
+int resposta = JOptionPane.showConfirmDialog(
+        this,
+        "Realmente deseja excluir?",
+        "Confirmação",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE
+);
 
+if (resposta == JOptionPane.YES_OPTION) {
+    txtNomeLivro.setText("");
+    txtAutor.setText("");
+    pwdLeitura.setText("");
+    spnAnoEdicao.setValue(java.time.Year.now().getValue());
+    ftxtValor.setValue(0.0);
+    cmbEditora.setSelectedIndex(0);
+    rdbFisico.setSelected(true);
+    chkLeituraOnline.setSelected(false);
+    chkPromocao.setSelected(false);
+
+    JOptionPane.showMessageDialog(this,
+            "Campos limpos com sucesso! Nenhum livro foi excluído de banco de dados.");
+} else {
+    JOptionPane.showMessageDialog(this, "Operação cancelada.");
+}
+```
 
 **Observação:** se usarmos um limite superior fixo no spinner, mantenha o ano de limpeza dentro desse limite. O exemplo considera a configuração dinâmica apresentada na seção 5.3.
 
@@ -181,7 +357,19 @@ Dê dois cliques no botão Excluir e coloque este código **dentro do evento**:
 
 Dê dois cliques no botão **Sair** e adicione o código ao evento:
 
+```java
+int escolha = JOptionPane.showConfirmDialog(
+        this,
+        "Deseja realmente sair do cadastro de livros?",
+        "Sair",
+        JOptionPane.YES_NO_OPTION
+);
 
+if (escolha == JOptionPane.YES_OPTION) {
+    JOptionPane.showMessageDialog(this, "Até a próxima!");
+    dispose();
+}
+```
 
 O método `dispose()` fecha o formulário. Se ele for a única janela da aplicação, seu encerramento pode depender de como o projeto foi inicializado.
 
@@ -234,7 +422,18 @@ Marque os itens concluídos:
 9. O que faz `dispose()`?
 10. Qual a diferença entre mostrar uma mensagem de cadastro e salvar de fato em um banco?
 
+## 12. Critérios de avaliação
 
+| Critério | Pontuação |
+| --- | ---: |
+| Interface organizada e campos identificados | 2,0 |
+| Uso correto dos componentes Swing | 2,0 |
+| JComboBox com editoras e configuração do spinner | 1,0 |
+| Captura e apresentação dos dados | 2,0 |
+| Confirmação e limpeza dos campos | 1,0 |
+| Funcionamento do botão Sair | 1,0 |
+| Testes e acabamento visual | 1,0 |
+| **Total** | **10,0** |
 
 ## 13. Entrega no GitHub
 
