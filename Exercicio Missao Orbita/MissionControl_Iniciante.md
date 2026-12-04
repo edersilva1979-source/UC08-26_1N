@@ -163,7 +163,11 @@ public FrmMissao() {
     initComponents();
     setLocationRelativeTo(null);
   
+    try {
         editorMissao.setPage(getClass().getResource("/recursos/missao.html"));
+    } catch (Exception e) {
+        editorMissao.setText("Não foi possível carregar a missão.");
+    }
   
 }
 ```
